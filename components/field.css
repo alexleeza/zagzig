@@ -1,0 +1,99 @@
+/**
+ * zagzig / components / field.css
+ *
+ * A field is a data-entry point — a slot where you type something.
+ * Bottom-border by default, expanding in ornamentation with rarity.
+ *
+ * Variants:
+ *   .field--block    Full-width
+ *   .field--compact  Reduced padding
+ *
+ * Rarity interaction:
+ *   Common    → Bottom border only, minimal
+ *   Uncommon  → Full inset border in signal-dim
+ *   Rare      → Double border, zagzig clip, vivid focus glow
+ */
+
+[data-zagzig] .field {
+  display: block;
+  width: 100%;
+  font-family: var(--font-system);
+  font-size: var(--text-sm);
+  color: var(--structure-pale);
+  background: var(--void);
+  border: none;
+  border-bottom: var(--grid) solid var(--structure-mid);
+  padding: var(--space-2) var(--space-1);
+  outline: none;
+  transition:
+    border-color var(--duration-quick) var(--timing-step),
+    background var(--duration-quick) var(--timing-step),
+    box-shadow var(--duration-quick) var(--timing-step);
+}
+
+[data-zagzig] .field::placeholder {
+  color: var(--structure-mid);
+}
+
+/* ── Mechanical states ─────────────────────────────────────────── */
+
+[data-zagzig] .field:focus {
+  border-color: var(--signal-dim);
+  background: hsla(140, 30%, 28%, 0.04);
+}
+
+[data-zagzig] .field:disabled,
+[data-zagzig] .field[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: var(--structure-deep);
+}
+
+/* ── Variants ──────────────────────────────────────────────────── */
+
+[data-zagzig] .field--block {
+  width: 100%;
+}
+
+[data-zagzig] .field--compact {
+  padding: var(--space-1) var(--space-1);
+  font-size: var(--text-xs);
+}
+
+/* ── Textarea support ──────────────────────────────────────────── */
+
+[data-zagzig] textarea.field {
+  resize: vertical;
+  min-height: calc(var(--grid) * 20);
+}
+
+/* ── Uncommon ──────────────────────────────────────────────────── */
+
+[data-zagzig] .field[data-rarity="uncommon"] {
+  border-bottom: none;
+  box-shadow: inset 0 0 0 var(--border-thin) var(--signal-dim);
+}
+
+[data-zagzig] .field[data-rarity="uncommon"]:focus {
+  box-shadow: inset 0 0 0 var(--border-thin) var(--signal);
+  background: hsla(140, 30%, 28%, 0.06);
+}
+
+/* ── Rare ──────────────────────────────────────────────────────── */
+
+[data-zagzig] .field[data-rarity="rare"] {
+  border-bottom: none;
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--signal-bright),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--structure-mid);
+  padding: var(--space-2) var(--space-3);
+}
+
+[data-zagzig] .field[data-rarity="rare"]:focus {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--signal-vivid),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--signal-dim);
+  filter: drop-shadow(0 0 var(--space-2) hsla(140, 40%, 35%, 0.15));
+}

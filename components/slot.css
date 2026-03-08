@@ -1,0 +1,81 @@
+/**
+ * zagzig / components / slot.css
+ *
+ * A slot is a designated layout region. Infrastructure for
+ * positioning. Uses CSS Grid. Not heavily styled — it is
+ * structure, not surface.
+ *
+ * Variants:
+ *   .slot--row     Flex row (horizontal)
+ *   .slot--col     Flex column (vertical)
+ *   .slot--grid    CSS Grid with auto-fill columns
+ *   .slot--2       2-column grid
+ *   .slot--3       3-column grid
+ *   .slot--4       4-column grid
+ */
+
+[data-zagzig] .slot {
+  display: flex;
+  gap: var(--space-4);
+}
+
+[data-zagzig] .slot--row {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+[data-zagzig] .slot--col {
+  flex-direction: column;
+}
+
+[data-zagzig] .slot--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+[data-zagzig] .slot--2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+[data-zagzig] .slot--3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+[data-zagzig] .slot--4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+/* ── Responsive collapse ───────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  [data-zagzig] .slot--2,
+  [data-zagzig] .slot--3,
+  [data-zagzig] .slot--4 {
+    grid-template-columns: 1fr;
+  }
+
+  [data-zagzig] .slot--row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ── Center alignment helper ───────────────────────────────────── */
+
+[data-zagzig] .slot--center {
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Space-between helper ──────────────────────────────────────── */
+
+[data-zagzig] .slot--between {
+  justify-content: space-between;
+  align-items: center;
+}

@@ -1,0 +1,110 @@
+/**
+ * zagzig / components / cache.css
+ *
+ * A cache is hidden content surfaced on demand. It emerges from
+ * the void. Entrance resolves in steps, not a smooth fade.
+ *
+ * Structure:
+ *   .cache            The overlay wrapper (full viewport)
+ *   .cache__backdrop  Semi-transparent black backdrop
+ *   .cache__body      The content container (panel-styled)
+ *
+ * JavaScript required to toggle visibility (add/remove .cache--open).
+ *
+ * Rarity interaction:
+ *   Common    → Structure borders, standard entrance
+ *   Uncommon  → Signal-dim borders, faster entrance
+ *   Rare      → Signal-bright borders, zagzig clip, glow, ceremonial entrance
+ */
+
+[data-zagzig] .cache {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cache);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-blink) var(--timing-snap);
+}
+
+[data-zagzig] .cache--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Backdrop ──────────────────────────────────────────────────── */
+
+[data-zagzig] .cache__backdrop {
+  position: absolute;
+  inset: 0;
+  background: hsla(0, 0%, 0%, 0.85);
+}
+
+/* ── Content body ──────────────────────────────────────────────── */
+
+[data-zagzig] .cache__body {
+  position: relative;
+  background: var(--structure-deep);
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--structure-mid),
+    var(--grid) var(--grid) 0 0 var(--structure-deep);
+  padding: var(--space-6);
+  max-width: 560px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+[data-zagzig] .cache--open .cache__body {
+  animation: zag-resolve var(--duration-normal) var(--timing-walk) both;
+}
+
+/* ── Close affordance area ─────────────────────────────────────── */
+
+[data-zagzig] .cache__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+/* ── Uncommon ──────────────────────────────────────────────────── */
+
+[data-zagzig] .cache[data-rarity="uncommon"] .cache__body {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--signal-dim),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--structure-mid),
+    var(--grid) var(--grid) 0 0 var(--structure-deep);
+}
+
+/* ── Rare ──────────────────────────────────────────────────────── */
+
+[data-zagzig] .cache[data-rarity="rare"] .cache__body {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--signal-bright),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--signal-dim),
+    inset 0 0 0 calc(var(--grid) * 4) var(--void),
+    inset 0 0 0 calc(var(--grid) * 5) var(--structure-mid);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--grid) * 4),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 4),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 4) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 4) 100%,
+    0% 100%
+  );
+  filter: drop-shadow(0 0 calc(var(--grid) * 4) hsla(140, 40%, 35%, 0.2));
+}
+
+[data-zagzig] .cache[data-rarity="rare"] .cache__backdrop {
+  background: hsla(0, 0%, 0%, 0.9);
+}

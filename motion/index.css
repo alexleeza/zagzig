@@ -1,0 +1,120 @@
+/**
+ * zagzig / motion
+ *
+ * Discrete motion system. All motion uses steps() timing functions.
+ * Nothing eases smoothly. Motion budget is gated by rarity:
+ *
+ *   Common    → Hover/focus transitions only
+ *   Uncommon  → Above + entry animations
+ *   Rare      → Above + pulse, flicker, resolve sequences
+ */
+
+/* ── Keyframes ─────────────────────────────────────────────────── */
+
+/** Cursor blink — binary on/off */
+@keyframes zag-blink {
+  0%, 49.9%  { opacity: 1; }
+  50%, 100%  { opacity: 0; }
+}
+
+/** Pulse — slow breathe for rare elements */
+@keyframes zag-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.82; }
+}
+
+/** Resolve — steps into existence */
+@keyframes zag-resolve {
+  0%   { opacity: 0; transform: translateY(var(--space-1)); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/** Resolve downward — for caches/overlays */
+@keyframes zag-resolve-down {
+  0%   { opacity: 0; transform: translateY(calc(var(--space-2) * -1)); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/** Scan — horizontal wipe */
+@keyframes zag-scan {
+  0%   { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/** Load — staircase build, step by step */
+@keyframes zag-load {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+
+/** Agitate — border flicker for critical state */
+@keyframes zag-agitate {
+  0%, 100% { border-color: var(--structure-mid); }
+  50%      { border-color: var(--structure-bright); }
+}
+
+/** Flicker — very subtle opacity drift */
+@keyframes zag-flicker {
+  0%, 90%, 100% { opacity: 1; }
+  92%           { opacity: 0.88; }
+  94%           { opacity: 1; }
+  96%           { opacity: 0.92; }
+}
+
+/* ── Transition presets ────────────────────────────────────────── */
+
+/** Snap transition — instant binary toggle */
+[data-zagzig] .zag-transition-snap {
+  transition-timing-function: var(--timing-snap);
+  transition-duration: var(--duration-blink);
+}
+
+/** Step transition — short resolves, hover states */
+[data-zagzig] .zag-transition-step {
+  transition-timing-function: var(--timing-step);
+  transition-duration: var(--duration-quick);
+}
+
+/** Walk transition — medium animations, reveals */
+[data-zagzig] .zag-transition-walk {
+  transition-timing-function: var(--timing-walk);
+  transition-duration: var(--duration-normal);
+}
+
+/** Scan transition — longer sequences */
+[data-zagzig] .zag-transition-scan {
+  transition-timing-function: var(--timing-scan);
+  transition-duration: var(--duration-slow);
+}
+
+/* ── Animation presets ─────────────────────────────────────────── */
+
+/** Blink cursor */
+[data-zagzig] .zag-anim-blink {
+  animation: zag-blink var(--duration-slow) var(--timing-snap) infinite;
+}
+
+/** Rare pulse */
+[data-zagzig] .zag-anim-pulse {
+  animation: zag-pulse var(--duration-drift) var(--timing-scan) infinite;
+}
+
+/** Entry resolve */
+[data-zagzig] .zag-anim-resolve {
+  animation: zag-resolve var(--duration-normal) var(--timing-walk) both;
+}
+
+/** Entry scan wipe */
+[data-zagzig] .zag-anim-scan {
+  animation: zag-scan var(--duration-slow) var(--timing-scan) both;
+}
+
+/** Loading bar */
+[data-zagzig] .zag-anim-load {
+  animation: zag-load var(--duration-drift) var(--timing-scan) both;
+}
+
+/** Subtle flicker for rare ambient */
+[data-zagzig] .zag-anim-flicker {
+  animation: zag-flicker var(--duration-drift) var(--timing-scan) infinite;
+}

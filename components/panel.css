@@ -1,0 +1,73 @@
+/**
+ * zagzig / components / panel.css
+ *
+ * A panel is a rectangular region of content — a drawer in the
+ * archive, a section in the catalog. Panels can be nested and
+ * segmented by internal seams.
+ *
+ * Reads from rarity governance tokens:
+ *   --rarity-padding        Controls internal spacing
+ *   --rarity-border-color   Controls primary border color
+ *   --rarity-glow           Controls outer glow (none or drop-shadow)
+ *   --rarity-ornament       Controls zagzig clip presence
+ *
+ * Variants:
+ *   .panel--inset    Recessed feel via inverted shadow
+ *   .panel--raised   Pixel offset shadow, elevated
+ */
+
+[data-zagzig] .panel {
+  background: var(--structure-deep);
+  box-shadow: inset 0 0 0 var(--grid) var(--rarity-border-color);
+  padding: var(--rarity-padding);
+  position: relative;
+}
+
+/* ── Variants ──────────────────────────────────────────────────── */
+
+[data-zagzig] .panel--inset {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    inset 0 var(--space-1) var(--space-2) rgba(0, 0, 0, 0.4);
+}
+
+[data-zagzig] .panel--raised {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    var(--grid) var(--grid) 0 0 var(--structure-deep);
+}
+
+/* ── Uncommon: double-stroke border ────────────────────────────── */
+
+[data-zagzig] .panel[data-rarity="uncommon"] {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--structure-mid);
+}
+
+/* ── Rare: triple border, zagzig clip, glow ────────────────────── */
+
+[data-zagzig] .panel[data-rarity="rare"] {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--signal-dim),
+    inset 0 0 0 calc(var(--grid) * 4) var(--void),
+    inset 0 0 0 calc(var(--grid) * 5) var(--structure-mid);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--grid) * 4),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 4),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 4) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 4) 100%,
+    0% 100%
+  );
+  filter: var(--rarity-glow);
+}

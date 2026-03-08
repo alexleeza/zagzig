@@ -1,0 +1,53 @@
+{
+  "name": "zagzig",
+  "version": "1.0.0",
+  "description": "An archival pixel-drafted interface system. Curated scarcity, stepped geometry, collectible significance.",
+  "main": "zagzig.css",
+  "style": "zagzig.css",
+  "exports": {
+    ".": "./zagzig.css",
+    "./zagzig.css": "./zagzig.css",
+    "./core": "./core/index.css",
+    "./core/*": "./core/*",
+    "./shadows": "./shadows/index.css",
+    "./motif": "./motif/index.css",
+    "./motion": "./motion/index.css",
+    "./rarity": "./rarity/index.css",
+    "./status": "./status/index.css",
+    "./utilities": "./utilities/index.css",
+    "./components": "./components/index.css",
+    "./components/*": "./components/*"
+  },
+  "files": [
+    "zagzig.css",
+    "core/",
+    "shadows/",
+    "motif/",
+    "motion/",
+    "rarity/",
+    "status/",
+    "utilities/",
+    "components/"
+  ],
+  "keywords": [
+    "css",
+    "design-system",
+    "pixel-grid",
+    "interface-language",
+    "zagzig",
+    "pixel-art",
+    "rarity",
+    "archival",
+    "dark-ui"
+  ],
+  "author": "alexleeza",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOURNAME/zagzig"
+  },
+  "homepage": "https://github.com/YOURNAME/zagzig",
+  "bugs": {
+    "url": "https://github.com/YOURNAME/zagzig/issues"
+  }
+}

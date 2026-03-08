@@ -1,0 +1,97 @@
+/**
+ * zagzig / components / seam.css
+ *
+ * A seam is the joint between sections. Structural, not decorative.
+ * Use on <hr> or any block element.
+ *
+ * Variants:
+ *   .seam--double   Two parallel lines with void gap
+ *   .seam--zagzig   Signature staircase diagonal pattern
+ *
+ * Rarity interaction:
+ *   Common    → Plain single line in structure-mid
+ *   Uncommon  → Shifts to signal-dim
+ *   Rare      → Signal green zagzig pattern
+ */
+
+[data-zagzig] .seam {
+  display: block;
+  width: 100%;
+  height: var(--grid);
+  background: var(--structure-mid);
+  border: none;
+}
+
+/* ── Double seam ───────────────────────────────────────────────── */
+
+[data-zagzig] .seam--double {
+  height: calc(var(--grid) * 3);
+  background: transparent;
+  border-top: var(--grid) solid var(--structure-mid);
+  border-bottom: var(--grid) solid var(--structure-mid);
+}
+
+/* ── Zagzig pattern seam ───────────────────────────────────────── */
+
+[data-zagzig] .seam--zagzig {
+  height: calc(var(--grid) * 5);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent calc(var(--grid) * 2 - 1px),
+      var(--structure-mid) calc(var(--grid) * 2 - 1px),
+      var(--structure-mid) calc(var(--grid) * 2)
+    );
+  opacity: 0.6;
+}
+
+/* ── Uncommon rarity ───────────────────────────────────────────── */
+
+[data-zagzig] .seam[data-rarity="uncommon"] {
+  background: var(--signal-dim);
+  opacity: 0.5;
+}
+
+[data-zagzig] .seam--double[data-rarity="uncommon"] {
+  background: transparent;
+  border-color: var(--signal-dim);
+  opacity: 0.5;
+}
+
+[data-zagzig] .seam--zagzig[data-rarity="uncommon"] {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent calc(var(--grid) * 2 - 1px),
+      var(--signal-dim) calc(var(--grid) * 2 - 1px),
+      var(--signal-dim) calc(var(--grid) * 2)
+    );
+  opacity: 0.5;
+}
+
+/* ── Rare rarity ───────────────────────────────────────────────── */
+
+[data-zagzig] .seam[data-rarity="rare"] {
+  background: var(--signal);
+  opacity: 0.5;
+}
+
+[data-zagzig] .seam--double[data-rarity="rare"] {
+  background: transparent;
+  border-color: var(--signal);
+  opacity: 0.5;
+}
+
+[data-zagzig] .seam--zagzig[data-rarity="rare"] {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent calc(var(--grid) * 2 - 1px),
+      var(--signal) calc(var(--grid) * 2 - 1px),
+      var(--signal) calc(var(--grid) * 2)
+    );
+  opacity: 0.6;
+}

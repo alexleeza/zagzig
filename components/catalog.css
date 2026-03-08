@@ -1,0 +1,118 @@
+/**
+ * zagzig / components / catalog.css
+ *
+ * An index is a structured manifest of items — a registry, a catalog.
+ * Class name: .index (file named catalog.css to avoid index.css collision).
+ *
+ * Structure:
+ *   table.index      The table element
+ *   .index th        Header cells (system-voiced, uppercase)
+ *   .index td        Data cells
+ *   .index tr        Rows (rarity applied per-row)
+ *
+ * Rarity interaction (per-row):
+ *   Common    → Standard treatment
+ *   Uncommon  → Signal-dim left border, signal-tinted key column
+ *   Rare      → Signal-bright left border, signal text, background lift
+ */
+
+[data-zagzig] .index {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-system);
+  font-size: var(--text-sm);
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+[data-zagzig] .index th {
+  background: var(--structure);
+  color: var(--structure-light);
+  font-family: var(--font-system);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--grid) solid var(--structure-mid);
+}
+
+/* ── Cells ─────────────────────────────────────────────────────── */
+
+[data-zagzig] .index td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-thin) solid var(--structure-mid);
+  color: var(--structure-pale);
+  vertical-align: middle;
+}
+
+/* ── Row interaction ───────────────────────────────────────────── */
+
+[data-zagzig] .index tbody tr {
+  transition: background var(--duration-quick) var(--timing-step);
+}
+
+[data-zagzig] .index tbody tr:hover {
+  background: var(--signal-faint);
+}
+
+/* ── Selected row ──────────────────────────────────────────────── */
+
+[data-zagzig] .index tr.index__row--selected {
+  border-left: var(--grid) solid var(--signal);
+}
+
+[data-zagzig] .index tr.index__row--selected td:first-child {
+  color: var(--signal);
+}
+
+/* ── Uncommon row ──────────────────────────────────────────────── */
+
+[data-zagzig] .index tr[data-rarity="uncommon"] {
+  border-left: var(--grid) solid var(--signal-dim);
+}
+
+[data-zagzig] .index tr[data-rarity="uncommon"] td:first-child {
+  color: var(--signal-dim);
+}
+
+/* ── Rare row ──────────────────────────────────────────────────── */
+
+[data-zagzig] .index tr[data-rarity="rare"] {
+  border-left: var(--grid) solid var(--signal-bright);
+  background: hsla(140, 30%, 28%, 0.05);
+}
+
+[data-zagzig] .index tr[data-rarity="rare"] td:first-child {
+  color: var(--signal-bright);
+}
+
+[data-zagzig] .index tr[data-rarity="rare"]:hover {
+  background: hsla(140, 30%, 28%, 0.1);
+}
+
+/* ── Critical row ──────────────────────────────────────────────── */
+
+[data-zagzig] .index tr[data-status="critical"] {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 3px,
+      hsla(150, 4%, 88%, 0.03) 3px,
+      hsla(150, 4%, 88%, 0.03) 4px
+    );
+}
+
+[data-zagzig] .index tr[data-status="critical"] td {
+  color: var(--structure-bright);
+}
+
+/* ── Compact variant ───────────────────────────────────────────── */
+
+[data-zagzig] .index--compact th,
+[data-zagzig] .index--compact td {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}

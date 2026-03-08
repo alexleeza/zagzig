@@ -1,0 +1,110 @@
+/**
+ * zagzig / core / tokens.css
+ *
+ * All design tokens for the zagzig system. Defined on [data-zagzig]
+ * so they are scoped and never leak into non-zagzig regions.
+ *
+ * Token families:
+ *   --grid          Base spatial unit (4px default)
+ *   --space-*       Spacing scale (multiples of --grid)
+ *   --void*         Black / backdrop tokens
+ *   --structure-*   Grey palette (faint green tint)
+ *   --signal-*      Green palette (mossy / organic)
+ *   --font-*        Typography stacks
+ *   --text-*        Font size scale
+ *   --timing-*      Animation timing functions (all steps())
+ *   --duration-*    Animation duration scale
+ */
+
+[data-zagzig] {
+
+  /* ── Grid ─────────────────────────────────────────────────────── */
+  --grid: 4px;
+
+  /* ── Spacing ──────────────────────────────────────────────────── */
+  --space-0:  0px;
+  --space-1:  calc(var(--grid) * 1);   /*  4px */
+  --space-2:  calc(var(--grid) * 2);   /*  8px */
+  --space-3:  calc(var(--grid) * 3);   /* 12px */
+  --space-4:  calc(var(--grid) * 4);   /* 16px */
+  --space-6:  calc(var(--grid) * 6);   /* 24px */
+  --space-8:  calc(var(--grid) * 8);   /* 32px */
+  --space-12: calc(var(--grid) * 12);  /* 48px */
+  --space-16: calc(var(--grid) * 16);  /* 64px */
+
+  /* ── Void (black) ─────────────────────────────────────────────── */
+  --void:      hsl(0, 0%, 0%);
+  --void-soft: hsl(160, 3%, 4%);
+
+  /* ── Structure (grey — faint green tint at 2-4% saturation) ──── */
+  --structure-deep:   hsl(160, 3%, 8%);
+  --structure:        hsl(155, 3%, 14%);
+  --structure-mid:    hsl(150, 3%, 24%);
+  --structure-light:  hsl(150, 2%, 55%);
+  --structure-pale:   hsl(150, 3%, 75%);
+  --structure-bright: hsl(150, 4%, 88%);
+
+  /* ── Signal (mossy green — hue 138-145°, warm-shifted) ────────── */
+  --signal-faint:  hsla(140, 30%, 28%, 0.12);
+  --signal-dim:    hsl(140, 25%, 30%);
+  --signal:        hsl(145, 35%, 40%);
+  --signal-bright: hsl(142, 45%, 52%);
+  --signal-vivid:  hsl(140, 55%, 62%);
+  --signal-flare:  hsl(138, 60%, 72%);
+
+  /* ── Typography ───────────────────────────────────────────────── */
+  --font-system:  'IBM Plex Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-content: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+
+  --text-xs:  10px;
+  --text-sm:  12px;
+  --text-base: 14px;
+  --text-lg:  16px;
+  --text-xl:  20px;
+  --text-2xl: 28px;
+  --text-3xl: 48px;
+
+  /* ── Timing functions (all discrete — no smooth easing) ────────── */
+  --timing-snap:  steps(1);
+  --timing-click: steps(2, jump-none);
+  --timing-step:  steps(4, jump-none);
+  --timing-walk:  steps(8, jump-none);
+  --timing-scan:  steps(16, jump-none);
+
+  /* ── Durations ────────────────────────────────────────────────── */
+  --duration-instant: 0ms;
+  --duration-blink:   100ms;
+  --duration-quick:   200ms;
+  --duration-normal:  400ms;
+  --duration-slow:    800ms;
+  --duration-drift:   1600ms;
+
+  /* ── Z-index layers (overridable by consumers) ────────────────── */
+  --z-base:    1;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-cache:   200;
+
+  /* ── Border width (grid-aligned — use instead of raw 1px) ────── */
+  --border: var(--grid);
+  --border-thin: calc(var(--grid) / 2);  /* 2px at default grid */
+
+  /* ── Base styles ──────────────────────────────────────────────── */
+  font-family: var(--font-content);
+  font-size: var(--text-base);
+  color: var(--structure-pale);
+  background: var(--void);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+/**
+ * Crisp mode — opt-in hard pixel rendering.
+ * Usage: <div data-zagzig="crisp">
+ */
+[data-zagzig="crisp"] {
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}

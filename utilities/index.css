@@ -1,0 +1,89 @@
+/**
+ * zagzig / utilities
+ *
+ * Minimal infrastructure helpers. z-prefixed to distinguish from
+ * authored components. These exist as plumbing, not identity.
+ *
+ * Categories:
+ *   Color       Background and text color shortcuts
+ *   Layout      Flex/grid basics
+ *   Typography  Voice switching, text transforms
+ *   Display     Visibility helpers
+ */
+
+/* ══════════════════════════════════════════════════════════════════
+ * COLOR
+ * ══════════════════════════════════════════════════════════════════ */
+
+/* Backgrounds */
+[data-zagzig] .z-bg-void           { background: var(--void); }
+[data-zagzig] .z-bg-void-soft      { background: var(--void-soft); }
+[data-zagzig] .z-bg-structure-deep { background: var(--structure-deep); }
+[data-zagzig] .z-bg-structure      { background: var(--structure); }
+[data-zagzig] .z-bg-structure-mid  { background: var(--structure-mid); }
+
+/* Text */
+[data-zagzig] .z-text-bright  { color: var(--structure-bright); }
+[data-zagzig] .z-text-pale    { color: var(--structure-pale); }
+[data-zagzig] .z-text-light   { color: var(--structure-light); }
+[data-zagzig] .z-text-mid     { color: var(--structure-mid); }
+[data-zagzig] .z-text-signal  { color: var(--signal); }
+[data-zagzig] .z-text-dim     { color: var(--signal-dim); }
+[data-zagzig] .z-text-bright-signal { color: var(--signal-bright); }
+[data-zagzig] .z-text-vivid   { color: var(--signal-vivid); }
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * LAYOUT
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] .z-flex     { display: flex; }
+[data-zagzig] .z-flex-col { display: flex; flex-direction: column; }
+[data-zagzig] .z-flex-row { display: flex; flex-direction: row; }
+[data-zagzig] .z-flex-wrap { flex-wrap: wrap; }
+[data-zagzig] .z-grid     { display: grid; }
+
+[data-zagzig] .z-items-center   { align-items: center; }
+[data-zagzig] .z-items-start    { align-items: flex-start; }
+[data-zagzig] .z-items-end      { align-items: flex-end; }
+[data-zagzig] .z-justify-center { justify-content: center; }
+[data-zagzig] .z-justify-between { justify-content: space-between; }
+[data-zagzig] .z-justify-end    { justify-content: flex-end; }
+
+[data-zagzig] .z-w-full { width: 100%; }
+[data-zagzig] .z-h-full { height: 100%; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * TYPOGRAPHY
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] .z-font-system  { font-family: var(--font-system); }
+[data-zagzig] .z-font-content { font-family: var(--font-content); }
+
+[data-zagzig] .z-uppercase     { text-transform: uppercase; }
+[data-zagzig] .z-lowercase     { text-transform: lowercase; }
+[data-zagzig] .z-tracking-wide { letter-spacing: 0.08em; }
+[data-zagzig] .z-tracking-tight { letter-spacing: -0.01em; }
+
+[data-zagzig] .z-text-xs   { font-size: var(--text-xs); }
+[data-zagzig] .z-text-sm   { font-size: var(--text-sm); }
+[data-zagzig] .z-text-base { font-size: var(--text-base); }
+[data-zagzig] .z-text-lg   { font-size: var(--text-lg); }
+[data-zagzig] .z-text-xl   { font-size: var(--text-xl); }
+[data-zagzig] .z-text-2xl  { font-size: var(--text-2xl); }
+[data-zagzig] .z-text-3xl  { font-size: var(--text-3xl); }
+
+[data-zagzig] .z-leading-tight  { line-height: 1.2; }
+[data-zagzig] .z-leading-normal { line-height: 1.5; }
+[data-zagzig] .z-leading-loose  { line-height: 1.8; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * DISPLAY
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] .z-hidden  { display: none; }
+[data-zagzig] .z-block   { display: block; }
+[data-zagzig] .z-inline  { display: inline; }
+[data-zagzig] .z-relative { position: relative; }

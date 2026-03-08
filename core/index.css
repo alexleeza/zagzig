@@ -1,0 +1,10 @@
+/**
+ * zagzig / core
+ *
+ * The foundation layer. Tokens, reset, and grid spacing.
+ * This is the minimum viable import for any zagzig project.
+ */
+
+@import './tokens.css';
+@import './reset.css';
+@import './grid.css';

@@ -1,0 +1,62 @@
+/**
+ * zagzig / core / grid.css
+ *
+ * The pixel-grid spacing system. Everything snaps to multiples
+ * of --grid (4px). This is the structural prerequisite for the
+ * shadow system, the zagzig motif, and the rarity grammar.
+ *
+ * Changing --grid scales the entire system proportionally.
+ */
+
+/* ── Grid-snapped padding ──────────────────────────────────────── */
+[data-zagzig] .z-p-0  { padding: var(--space-0); }
+[data-zagzig] .z-p-1  { padding: var(--space-1); }
+[data-zagzig] .z-p-2  { padding: var(--space-2); }
+[data-zagzig] .z-p-3  { padding: var(--space-3); }
+[data-zagzig] .z-p-4  { padding: var(--space-4); }
+[data-zagzig] .z-p-6  { padding: var(--space-6); }
+[data-zagzig] .z-p-8  { padding: var(--space-8); }
+[data-zagzig] .z-p-12 { padding: var(--space-12); }
+[data-zagzig] .z-p-16 { padding: var(--space-16); }
+
+[data-zagzig] .z-px-1  { padding-inline: var(--space-1); }
+[data-zagzig] .z-px-2  { padding-inline: var(--space-2); }
+[data-zagzig] .z-px-3  { padding-inline: var(--space-3); }
+[data-zagzig] .z-px-4  { padding-inline: var(--space-4); }
+[data-zagzig] .z-px-6  { padding-inline: var(--space-6); }
+[data-zagzig] .z-px-8  { padding-inline: var(--space-8); }
+
+[data-zagzig] .z-py-1  { padding-block: var(--space-1); }
+[data-zagzig] .z-py-2  { padding-block: var(--space-2); }
+[data-zagzig] .z-py-3  { padding-block: var(--space-3); }
+[data-zagzig] .z-py-4  { padding-block: var(--space-4); }
+[data-zagzig] .z-py-6  { padding-block: var(--space-6); }
+[data-zagzig] .z-py-8  { padding-block: var(--space-8); }
+
+/* ── Grid-snapped margin ───────────────────────────────────────── */
+[data-zagzig] .z-m-0  { margin: var(--space-0); }
+[data-zagzig] .z-m-1  { margin: var(--space-1); }
+[data-zagzig] .z-m-2  { margin: var(--space-2); }
+[data-zagzig] .z-m-3  { margin: var(--space-3); }
+[data-zagzig] .z-m-4  { margin: var(--space-4); }
+[data-zagzig] .z-m-6  { margin: var(--space-6); }
+[data-zagzig] .z-m-8  { margin: var(--space-8); }
+
+[data-zagzig] .z-mx-1  { margin-inline: var(--space-1); }
+[data-zagzig] .z-mx-2  { margin-inline: var(--space-2); }
+[data-zagzig] .z-mx-4  { margin-inline: var(--space-4); }
+
+[data-zagzig] .z-my-1  { margin-block: var(--space-1); }
+[data-zagzig] .z-my-2  { margin-block: var(--space-2); }
+[data-zagzig] .z-my-4  { margin-block: var(--space-4); }
+[data-zagzig] .z-my-6  { margin-block: var(--space-6); }
+[data-zagzig] .z-my-8  { margin-block: var(--space-8); }
+
+/* ── Grid-snapped gap ──────────────────────────────────────────── */
+[data-zagzig] .z-gap-0  { gap: var(--space-0); }
+[data-zagzig] .z-gap-1  { gap: var(--space-1); }
+[data-zagzig] .z-gap-2  { gap: var(--space-2); }
+[data-zagzig] .z-gap-3  { gap: var(--space-3); }
+[data-zagzig] .z-gap-4  { gap: var(--space-4); }
+[data-zagzig] .z-gap-6  { gap: var(--space-6); }
+[data-zagzig] .z-gap-8  { gap: var(--space-8); }

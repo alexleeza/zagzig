@@ -1,0 +1,118 @@
+/**
+ * zagzig / motif
+ *
+ * The zagzig staircase geometry. Physically cut into elements
+ * via clip-path: polygon(). Each step is one --grid unit.
+ *
+ * The motif's presence is gated by rarity:
+ *   Common    → No motif (0 steps)
+ *   Uncommon  → Subtle marks (1-2 steps)
+ *   Rare      → Full staircase (3-4 steps)
+ *
+ * Corner positions:
+ *   .zag-clip-br   → bottom-right staircase (default, signature)
+ *   .zag-clip-bl   → bottom-left staircase
+ *   .zag-clip-tr   → top-right staircase
+ *   .zag-clip-both → bottom-right + top-left (diagonal pair)
+ */
+
+/* ── 3-step bottom-right staircase ─────────────────────────────── */
+[data-zagzig] .zag-clip-br {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 3) 100%,
+    0% 100%
+  );
+}
+
+/* ── 4-step bottom-right staircase (rare) ──────────────────────── */
+[data-zagzig] .zag-clip-br-deep {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--grid) * 4),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 4),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 4) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 4) 100%,
+    0% 100%
+  );
+}
+
+/* ── 3-step bottom-left staircase ──────────────────────────────── */
+[data-zagzig] .zag-clip-bl {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    calc(var(--grid) * 3) 100%,
+    calc(var(--grid) * 3) calc(100% - var(--grid)),
+    calc(var(--grid) * 2) calc(100% - var(--grid)),
+    calc(var(--grid) * 2) calc(100% - var(--grid) * 2),
+    var(--grid) calc(100% - var(--grid) * 2),
+    var(--grid) calc(100% - var(--grid) * 3),
+    0% calc(100% - var(--grid) * 3)
+  );
+}
+
+/* ── 3-step top-right staircase ────────────────────────────────── */
+[data-zagzig] .zag-clip-tr {
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - var(--grid) * 3) 0%,
+    calc(100% - var(--grid) * 3) var(--grid),
+    calc(100% - var(--grid) * 2) var(--grid),
+    calc(100% - var(--grid) * 2) calc(var(--grid) * 2),
+    calc(100% - var(--grid)) calc(var(--grid) * 2),
+    calc(100% - var(--grid)) calc(var(--grid) * 3),
+    100% calc(var(--grid) * 3),
+    100% 100%,
+    0% 100%
+  );
+}
+
+/* ── Diagonal pair: top-left + bottom-right ────────────────────── */
+[data-zagzig] .zag-clip-both {
+  clip-path: polygon(
+    var(--grid) 0%,
+    calc(var(--grid) * 2) 0%,
+    calc(var(--grid) * 2) var(--grid),
+    calc(var(--grid) * 3) var(--grid),
+    calc(var(--grid) * 3) calc(var(--grid) * 2),
+    100% calc(var(--grid) * 2),
+    100% calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 3) 100%,
+    0% 100%,
+    0% var(--grid)
+  );
+}
+
+/* ── 2-step subtle bottom-right (uncommon) ─────────────────────── */
+[data-zagzig] .zag-clip-br-subtle {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid)) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 2) 100%,
+    0% 100%
+  );
+}

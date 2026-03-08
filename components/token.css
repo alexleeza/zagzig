@@ -1,0 +1,140 @@
+/**
+ * zagzig / components / token.css
+ *
+ * A token is a compact interactive control. It feels like a key
+ * on a mechanical device — you press it, it clicks, it does something.
+ *
+ * Variants:
+ *   .token--small   Compact sizing
+ *   .token--large   Expanded sizing
+ *   .token--ghost   Border only, transparent fill
+ *
+ * Rarity interaction:
+ *   Common    → Grey borders, structural only
+ *   Uncommon  → Signal-dim border, green hover
+ *   Rare      → Signal-bright border, clip-path zagzig corners, glow
+ */
+
+[data-zagzig] .token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-system);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--structure-pale);
+  background: var(--structure-deep);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 0 0 var(--grid) var(--rarity-border-color);
+  transition:
+    box-shadow var(--duration-quick) var(--timing-step),
+    background var(--duration-quick) var(--timing-step),
+    color var(--duration-quick) var(--timing-step),
+    filter var(--duration-quick) var(--timing-step);
+}
+
+/* ── Mechanical states ─────────────────────────────────────────── */
+
+[data-zagzig] .token:hover {
+  box-shadow: inset 0 0 0 var(--grid) var(--structure-light);
+  background: var(--structure);
+  color: var(--structure-bright);
+}
+
+[data-zagzig] .token:active {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    inset 0 var(--space-1) var(--space-2) rgba(0, 0, 0, 0.5);
+  transform: translateY(calc(var(--grid) / 4));
+  transition: none;
+}
+
+[data-zagzig] .token:focus-visible {
+  outline: var(--grid) solid var(--signal-dim);
+  outline-offset: var(--grid);
+}
+
+[data-zagzig] .token:disabled,
+[data-zagzig] .token[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Variants ──────────────────────────────────────────────────── */
+
+[data-zagzig] .token--small {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  gap: var(--space-1);
+}
+
+[data-zagzig] .token--large {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-base);
+}
+
+[data-zagzig] .token--ghost {
+  background: transparent;
+}
+
+[data-zagzig] .token--ghost:hover {
+  background: var(--signal-faint);
+}
+
+/* ── Uncommon rarity ───────────────────────────────────────────── */
+
+[data-zagzig] .token[data-rarity="uncommon"] {
+  box-shadow: inset 0 0 0 var(--grid) var(--rarity-border-color);
+}
+
+[data-zagzig] .token[data-rarity="uncommon"]:hover {
+  box-shadow: inset 0 0 0 var(--grid) var(--rarity-signal-max, var(--signal));
+  color: var(--rarity-text-accent);
+  background: var(--structure);
+}
+
+[data-zagzig] .token[data-rarity="uncommon"]:active {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    inset 0 var(--space-1) var(--space-2) rgba(0, 0, 0, 0.5);
+}
+
+/* ── Rare rarity ───────────────────────────────────────────────── */
+
+[data-zagzig] .token[data-rarity="rare"] {
+  box-shadow: inset 0 0 0 var(--grid) var(--rarity-border-color);
+  color: var(--rarity-text-accent);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 3),
+    calc(100% - var(--grid)) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid) * 2),
+    calc(100% - var(--grid) * 2) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 3) calc(100% - var(--grid)),
+    calc(100% - var(--grid) * 3) 100%,
+    0% 100%
+  );
+  filter: drop-shadow(0 0 calc(var(--grid) * 2) hsla(140, 40%, 35%, 0.15));
+}
+
+[data-zagzig] .token[data-rarity="rare"]:hover {
+  box-shadow: inset 0 0 0 var(--grid) var(--rarity-signal-max, var(--signal-vivid));
+  color: var(--rarity-signal-max, var(--signal-vivid));
+  filter: drop-shadow(0 0 calc(var(--grid) * 3) hsla(140, 40%, 35%, 0.25));
+}
+
+[data-zagzig] .token[data-rarity="rare"]:active {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--rarity-border-color),
+    inset 0 var(--space-1) var(--space-2) rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 0 var(--grid) hsla(140, 40%, 35%, 0.1));
+}

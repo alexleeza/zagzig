@@ -1,0 +1,36 @@
+/**
+ * ╔═══════════════════════════════════════════════════════════════╗
+ * ║                                                               ║
+ * ║   zagzig v1.0.0                                               ║
+ * ║   An archival pixel-drafted interface system.                 ║
+ * ║                                                               ║
+ * ║   Curated scarcity. Stepped geometry.                         ║
+ * ║   Collectible significance.                                   ║
+ * ║                                                               ║
+ * ║   Usage:                                                      ║
+ * ║     @import 'zagzig';                                         ║
+ * ║                                                               ║
+ * ║     <div data-zagzig>                                         ║
+ * ║       <article class="accession" data-rarity="rare">          ║
+ * ║         ...                                                   ║
+ * ║       </article>                                              ║
+ * ║     </div>                                                    ║
+ * ║                                                               ║
+ * ╚═══════════════════════════════════════════════════════════════╝
+ */
+
+/* ── Foundation ── */
+@import './core/index.css';
+
+/* ── Systems ── */
+@import './shadows/index.css';
+@import './motif/index.css';
+@import './motion/index.css';
+@import './rarity/index.css';
+@import './status/index.css';
+
+/* ── Components ── */
+@import './components/index.css';
+
+/* ── Utilities ── */
+@import './utilities/index.css';

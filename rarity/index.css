@@ -1,0 +1,191 @@
+/**
+ * zagzig / rarity
+ *
+ * The heart of zagzig. Rarity is a governing design law.
+ * It controls how much visual complexity an element is ALLOWED:
+ *
+ *   - Spacing density
+ *   - Border depth (layers)
+ *   - Seam complexity
+ *   - Motion budget
+ *   - Ornament presence (zagzig motif)
+ *   - Label treatment (tracking, case, color)
+ *   - Signal access (which greens are permitted)
+ *   - Shadow treatment
+ *
+ * Applied via data-rarity attribute. Describes CONTENT significance,
+ * not interaction emphasis. A submit button doesn't need rare.
+ * A one-of-a-kind artifact does.
+ *
+ *   (none)                      → Common (quiet, structural)
+ *   data-rarity="uncommon"      → Controlled signal, double borders
+ *   data-rarity="rare"          → Full expression, zagzig geometry
+ */
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * COMMON — Default. Quiet. Structural.
+ *
+ * No green. No ornament. No animation beyond hover/focus.
+ * Standard spacing. Single borders. This is 80%+ of any page.
+ *
+ * No selector needed — common is the absence of data-rarity.
+ * These custom properties provide the structural defaults that
+ * uncommon and rare will override.
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] {
+  /* Rarity governance tokens — component CSS reads these */
+  --rarity-border-color:   var(--structure-mid);
+  --rarity-border-layers:  1;
+  --rarity-text-accent:    var(--structure-pale);
+  --rarity-label-tracking: 0.08em;
+  --rarity-label-color:    var(--structure-light);
+  --rarity-padding:        var(--space-4);
+  --rarity-density:        normal;
+  --rarity-ornament:       none;    /* none | subtle | full */
+  --rarity-motion:         minimal; /* minimal | moderate | expressive */
+  --rarity-signal-max:     var(--structure-mid);  /* max green allowed */
+  --rarity-glow:           none;
+  --rarity-seam:           solid;   /* solid | double | zagzig */
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * UNCOMMON — Signal appears. Borders deepen. Spacing tightens.
+ *
+ * Green is permitted but controlled. Double borders. Tracked labels.
+ * Stepped transitions allowed on state changes. Subtle corner marks.
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] [data-rarity="uncommon"] {
+  --rarity-border-color:   var(--signal-dim);
+  --rarity-border-layers:  2;
+  --rarity-text-accent:    var(--signal-dim);
+  --rarity-label-tracking: 0.1em;
+  --rarity-label-color:    var(--signal-dim);
+  --rarity-padding:        var(--space-3);
+  --rarity-density:        tight;
+  --rarity-ornament:       subtle;
+  --rarity-motion:         moderate;
+  --rarity-signal-max:     var(--signal);
+  --rarity-glow:           none;
+  --rarity-seam:           double;
+}
+
+/** Uncommon labels: tighter tracking, uppercase enforced */
+[data-zagzig] [data-rarity="uncommon"] .readout__label,
+[data-zagzig] [data-rarity="uncommon"] .accession__title {
+  letter-spacing: var(--rarity-label-tracking);
+}
+
+/** Uncommon shards: signal-tinted */
+[data-zagzig] [data-rarity="uncommon"] > .shard {
+  color: var(--signal-dim);
+  box-shadow: inset 0 0 0 var(--border-thin) var(--signal-dim);
+}
+
+/** Uncommon motion: stepped transitions permitted */
+[data-zagzig] [data-rarity="uncommon"] .token,
+[data-zagzig] [data-rarity="uncommon"] .relay__item {
+  transition-timing-function: var(--timing-step);
+  transition-duration: var(--duration-quick);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * RARE — Full expression. Zagzig geometry. Phosphor. Glow.
+ *
+ * Maximum signal budget. Triple borders. Densest spacing.
+ * Zagzig clip-path ornament. Pulse/flicker animations permitted.
+ * Zagzig-pattern seams. Signal-colored labels.
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] [data-rarity="rare"] {
+  --rarity-border-color:   var(--signal-bright);
+  --rarity-border-layers:  3;
+  --rarity-text-accent:    var(--signal-bright);
+  --rarity-label-tracking: 0.12em;
+  --rarity-label-color:    var(--signal-dim);
+  --rarity-padding:        var(--space-2);
+  --rarity-density:        dense;
+  --rarity-ornament:       full;
+  --rarity-motion:         expressive;
+  --rarity-signal-max:     var(--signal-vivid);
+  --rarity-glow:           drop-shadow(0 0 calc(var(--grid) * 3) hsla(140, 40%, 35%, 0.2));
+  --rarity-seam:           zagzig;
+}
+
+/** Rare labels: signal-colored, wide tracking */
+[data-zagzig] [data-rarity="rare"] .readout__label {
+  color: var(--rarity-label-color);
+  letter-spacing: var(--rarity-label-tracking);
+}
+
+[data-zagzig] [data-rarity="rare"] .accession__title {
+  color: var(--signal-vivid);
+  letter-spacing: var(--rarity-label-tracking);
+}
+
+/** Rare shards: bright signal, glow */
+[data-zagzig] [data-rarity="rare"] > .shard {
+  color: var(--signal-bright);
+  box-shadow: inset 0 0 0 var(--border-thin) var(--signal-bright);
+  filter: drop-shadow(0 0 var(--space-1) hsla(140, 40%, 35%, 0.15));
+}
+
+/** Rare motion: pulse and flicker permitted */
+[data-zagzig] [data-rarity="rare"] .zag-anim-pulse,
+[data-zagzig] [data-rarity="rare"] .zag-anim-flicker {
+  animation-play-state: running;
+}
+
+/* By default, rare-only animations are paused */
+[data-zagzig] .zag-anim-pulse,
+[data-zagzig] .zag-anim-flicker {
+  animation-play-state: paused;
+}
+
+/** Rare readout values: phosphor glow */
+[data-zagzig] [data-rarity="rare"] > .readout .readout__value,
+[data-zagzig] [data-rarity="rare"].readout .readout__value {
+  color: var(--signal-bright);
+  filter: drop-shadow(0 0 var(--space-2) hsla(140, 40%, 35%, 0.2));
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * RARITY UTILITY CLASSES
+ *
+ * Class-based alternatives to data attributes for frameworks
+ * where HTML attributes are inconvenient (e.g. some React patterns).
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] .rarity-uncommon {
+  --rarity-border-color:   var(--signal-dim);
+  --rarity-border-layers:  2;
+  --rarity-text-accent:    var(--signal-dim);
+  --rarity-label-tracking: 0.1em;
+  --rarity-label-color:    var(--signal-dim);
+  --rarity-padding:        var(--space-3);
+  --rarity-density:        tight;
+  --rarity-ornament:       subtle;
+  --rarity-motion:         moderate;
+  --rarity-signal-max:     var(--signal);
+  --rarity-glow:           none;
+  --rarity-seam:           double;
+}
+
+[data-zagzig] .rarity-rare {
+  --rarity-border-color:   var(--signal-bright);
+  --rarity-border-layers:  3;
+  --rarity-text-accent:    var(--signal-bright);
+  --rarity-label-tracking: 0.12em;
+  --rarity-label-color:    var(--signal-dim);
+  --rarity-padding:        var(--space-2);
+  --rarity-density:        dense;
+  --rarity-ornament:       full;
+  --rarity-motion:         expressive;
+  --rarity-signal-max:     var(--signal-vivid);
+  --rarity-glow:           drop-shadow(0 0 calc(var(--grid) * 3) hsla(140, 40%, 35%, 0.2));
+  --rarity-seam:           zagzig;
+}

@@ -1,0 +1,133 @@
+/**
+ * zagzig / status
+ *
+ * Mechanical states for communicating system conditions.
+ * zagzig does not use red. Error is communicated mechanically:
+ * hatch patterns, agitation, inversion, structural disruption.
+ *
+ * Applied via data-status attribute:
+ *   data-status="critical"  → Mechanical failure (error/danger)
+ *   data-status="locked"    → No interaction, striped overlay
+ *   data-status="pending"   → Awaiting resolution, slow pulse
+ *   data-status="resolved"  → Brief flash, then settles
+ *
+ * Accessibility note: critical states should always be accompanied
+ * by text or icon indicators. The visual pattern alone is not
+ * sufficient for all users. Use aria-invalid, role="alert", or
+ * visible error text alongside data-status="critical".
+ */
+
+/* ══════════════════════════════════════════════════════════════════
+ * CRITICAL / ERROR
+ *
+ * Diagonal hatch pattern + agitated box-shadow + bright inversion.
+ * Works with box-shadow-based components (not border-based).
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] [data-status="critical"] {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 3px,
+      hsla(150, 4%, 88%, 0.04) 3px,
+      hsla(150, 4%, 88%, 0.04) 4px
+    ),
+    var(--structure-deep) !important;
+  color: var(--structure-bright) !important;
+  animation: zag-agitate-shadow var(--duration-quick) var(--timing-click) infinite;
+}
+
+/** Critical box-shadow agitation — flickers between structure tones */
+@keyframes zag-agitate-shadow {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 var(--grid) var(--structure-mid),
+      inset 0 0 0 calc(var(--grid) * 2) var(--void);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 var(--grid) var(--structure-bright),
+      inset 0 0 0 calc(var(--grid) * 2) var(--void);
+  }
+}
+
+/** Critical focus override — structural, not green */
+[data-zagzig] [data-status="critical"]:focus-visible {
+  outline-color: var(--structure-bright);
+}
+
+/** Critical labels: emphasized */
+[data-zagzig] [data-status="critical"] .readout__label,
+[data-zagzig] [data-status="critical"] .shard {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--structure-bright);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * LOCKED
+ *
+ * Reduced opacity, diagonal stripe, no interaction.
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] [data-status="locked"] {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+  user-select: none;
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      hsla(150, 3%, 55%, 0.03) 5px,
+      hsla(150, 3%, 55%, 0.03) 6px
+    ),
+    var(--structure-deep) !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * PENDING
+ *
+ * Slow stepped pulse + progress bar via pseudo-element.
+ * Host element gets position:relative to anchor the bar.
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] [data-status="pending"] {
+  position: relative;
+  overflow: hidden;
+  animation: zag-pulse var(--duration-drift) var(--timing-scan) infinite;
+}
+
+[data-zagzig] [data-status="pending"]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: var(--grid);
+  width: 0%;
+  background: var(--structure-mid);
+  animation: zag-load var(--duration-drift) var(--timing-scan) infinite;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * RESOLVED
+ *
+ * Brief signal flash, then settles back to idle.
+ * ══════════════════════════════════════════════════════════════════ */
+
+[data-zagzig] [data-status="resolved"] {
+  animation: zag-resolve-flash var(--duration-normal) var(--timing-step) both;
+}
+
+@keyframes zag-resolve-flash {
+  0%   { box-shadow: inset 0 0 0 var(--grid) var(--signal-dim); }
+  30%  { box-shadow: inset 0 0 0 var(--grid) var(--signal); }
+  100% { box-shadow: inset 0 0 0 var(--grid) var(--structure-mid); }
+}

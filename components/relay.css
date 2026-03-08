@@ -1,0 +1,123 @@
+/**
+ * zagzig / components / relay.css
+ *
+ * A relay is a connection between locations — navigation links,
+ * breadcrumbs, menus. How you move through the archive.
+ *
+ * Structure:
+ *   .relay              Container (vertical nav by default)
+ *   .relay__item        Individual nav item
+ *   .relay__item--active  Currently active page
+ *
+ * Variants:
+ *   .relay--inline      Horizontal inline links
+ *   .relay--breadcrumb  Breadcrumb trail with separators
+ */
+
+[data-zagzig] .relay {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+[data-zagzig] .relay__item {
+  display: block;
+  font-family: var(--font-system);
+  font-size: var(--text-sm);
+  letter-spacing: 0.03em;
+  color: var(--structure-pale);
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--border-thin) solid var(--structure-mid);
+  cursor: pointer;
+  background: none;
+  text-align: left;
+  width: 100%;
+  transition:
+    color var(--duration-quick) var(--timing-step),
+    border-color var(--duration-quick) var(--timing-step),
+    background var(--duration-quick) var(--timing-step);
+}
+
+[data-zagzig] .relay__item:hover {
+  color: var(--signal-dim);
+  border-left-color: var(--signal-dim);
+  background: var(--signal-faint);
+}
+
+[data-zagzig] .relay__item--active {
+  color: var(--signal);
+  border-left: var(--grid) solid var(--signal);
+  font-weight: 500;
+}
+
+/* ── Inline variant ────────────────────────────────────────────── */
+
+[data-zagzig] .relay--inline {
+  flex-direction: row;
+  gap: var(--space-1);
+}
+
+[data-zagzig] .relay--inline .relay__item {
+  border-left: none;
+  border-bottom: var(--border-thin) solid transparent;
+  padding: var(--space-1) var(--space-2);
+}
+
+[data-zagzig] .relay--inline .relay__item:hover {
+  border-bottom-color: var(--signal-dim);
+}
+
+[data-zagzig] .relay--inline .relay__item--active {
+  border-left: none;
+  border-bottom: var(--grid) solid var(--signal);
+}
+
+/* ── Breadcrumb variant ────────────────────────────────────────── */
+
+[data-zagzig] .relay--breadcrumb {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+[data-zagzig] .relay--breadcrumb .relay__item {
+  border-left: none;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-zagzig] .relay--breadcrumb .relay__item + .relay__item::before {
+  content: '›';
+  color: var(--structure-mid);
+  margin-right: var(--space-2);
+}
+
+/* ── Uncommon rarity ───────────────────────────────────────────── */
+
+[data-zagzig] .relay[data-rarity="uncommon"] .relay__item {
+  border-left-color: var(--signal-dim);
+}
+
+[data-zagzig] .relay[data-rarity="uncommon"] .relay__item--active {
+  border-left-color: var(--signal);
+  color: var(--signal);
+}
+
+/* ── Rare rarity ───────────────────────────────────────────────── */
+
+[data-zagzig] .relay[data-rarity="rare"] .relay__item {
+  border-left-color: var(--signal-dim);
+}
+
+[data-zagzig] .relay[data-rarity="rare"] .relay__item--active {
+  border-left-color: var(--signal-bright);
+  color: var(--signal-bright);
+  filter: drop-shadow(0 0 var(--space-1) hsla(140, 40%, 35%, 0.15));
+}
+
+[data-zagzig] .relay[data-rarity="rare"] .relay__item:hover {
+  color: var(--signal-bright);
+  border-left-color: var(--signal-bright);
+}

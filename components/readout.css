@@ -1,0 +1,74 @@
+/**
+ * zagzig / components / readout.css
+ *
+ * A readout displays a value — a metric, a count, a status code.
+ * For showing, not interacting. System-voiced, monospace numerals.
+ *
+ * Structure:
+ *   .readout
+ *     .readout__value   The primary data (large mono text)
+ *     .readout__label   Optional descriptor below (small uppercase)
+ *
+ * Rarity interaction:
+ *   Common    → Structure-bright value, no accent
+ *   Uncommon  → Signal-dim value text
+ *   Rare      → Signal-bright value, glow, zagzig underline
+ */
+
+[data-zagzig] .readout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+[data-zagzig] .readout__value {
+  font-family: var(--font-system);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--structure-bright);
+  line-height: 1;
+}
+
+[data-zagzig] .readout__label {
+  font-family: var(--font-system);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--structure-light);
+  line-height: 1;
+}
+
+/* ── Small variant ─────────────────────────────────────────────── */
+
+[data-zagzig] .readout--small .readout__value {
+  font-size: var(--text-lg);
+}
+
+[data-zagzig] .readout--small .readout__label {
+  font-size: 9px;
+}
+
+/* ── Uncommon ──────────────────────────────────────────────────── */
+
+[data-zagzig] .readout[data-rarity="uncommon"] .readout__value {
+  color: var(--signal-dim);
+}
+
+[data-zagzig] .readout[data-rarity="uncommon"] .readout__label {
+  color: var(--structure-light);
+  letter-spacing: 0.1em;
+}
+
+/* ── Rare ──────────────────────────────────────────────────────── */
+
+[data-zagzig] .readout[data-rarity="rare"] .readout__value {
+  color: var(--signal-bright);
+  filter: drop-shadow(0 0 var(--space-2) hsla(140, 40%, 35%, 0.2));
+}
+
+[data-zagzig] .readout[data-rarity="rare"] .readout__label {
+  color: var(--signal-dim);
+  letter-spacing: 0.12em;
+}

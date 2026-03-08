@@ -1,0 +1,75 @@
+/**
+ * zagzig / shadows
+ *
+ * Pixel-art box-shadow border system. In zagzig, borders are built
+ * from stacked box-shadows rather than CSS border. This enables:
+ *   - Pixel-level layering for double/triple strokes
+ *   - No layout shift when borders change
+ *   - Glow effects for rare-tier elements
+ *   - Interaction with clip-path geometry
+ *
+ * For clipped elements, use inset shadows (inside clip area)
+ * and filter: drop-shadow() for outer glow (respects clip-path).
+ */
+
+/* ── Single inset border (common default) ──────────────────────── */
+[data-zagzig] .zag-border {
+  box-shadow: inset 0 0 0 var(--grid) var(--structure-mid);
+}
+
+/* ── Double-stroke border (uncommon) ───────────────────────────── */
+[data-zagzig] .zag-border-double {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--signal-dim),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--structure-mid);
+}
+
+/* ── Triple-stroke border (rare) ───────────────────────────────── */
+[data-zagzig] .zag-border-triple {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--signal-bright),
+    inset 0 0 0 calc(var(--grid) * 2) var(--void),
+    inset 0 0 0 calc(var(--grid) * 3) var(--signal-dim),
+    inset 0 0 0 calc(var(--grid) * 4) var(--void),
+    inset 0 0 0 calc(var(--grid) * 5) var(--structure-mid);
+}
+
+/* ── Pixel offset drop shadow ──────────────────────────────────── */
+[data-zagzig] .zag-shadow {
+  box-shadow:
+    var(--grid) var(--grid) 0 0 var(--structure-mid);
+}
+
+/* ── Double offset shadow ──────────────────────────────────────── */
+[data-zagzig] .zag-shadow-deep {
+  box-shadow:
+    var(--grid) var(--grid) 0 0 var(--structure-mid),
+    calc(var(--grid) * 2) calc(var(--grid) * 2) 0 0 var(--structure-deep);
+}
+
+/* ── Phosphor glow (for rare elements) ─────────────────────────── */
+[data-zagzig] .zag-glow {
+  box-shadow: inset 0 0 0 var(--grid) var(--signal-bright);
+  filter: drop-shadow(0 0 calc(var(--grid) * 3) hsla(140, 40%, 35%, 0.2));
+}
+
+/* ── Subtle glow (for uncommon elements) ───────────────────────── */
+[data-zagzig] .zag-glow-dim {
+  box-shadow: inset 0 0 0 var(--grid) var(--signal-dim);
+  filter: drop-shadow(0 0 calc(var(--grid) * 2) hsla(140, 30%, 28%, 0.12));
+}
+
+/* ── Inset pressed shadow ──────────────────────────────────────── */
+[data-zagzig] .zag-inset {
+  box-shadow:
+    inset 0 var(--space-1) var(--space-2) rgba(0, 0, 0, 0.5),
+    inset 0 0 0 var(--grid) var(--structure-mid);
+}
+
+/* ── Raised shadow (pixel offset + inset border) ───────────────── */
+[data-zagzig] .zag-raised {
+  box-shadow:
+    inset 0 0 0 var(--grid) var(--structure-mid),
+    var(--grid) var(--grid) 0 0 var(--structure-deep);
+}
